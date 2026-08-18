@@ -684,7 +684,7 @@ from tools import helper as h;</code></pre>
 <p>The runic aliases are <code>ᛁᛗᛈᛟᚱᛏ</code>, <code>ᚠᚱᛟᛗ</code>, and <code>ᚫᛋ</code> for <code>import</code>, <code>from</code>, and <code>as</code> respectively.</p>
 <h2 id="python-interoperability">Python interoperability</h2>
 <p>Futhorc can access modules from the Python environment running the interpreter. Python interoperability is an explicitly dynamic boundary: ordinary Futhorc remains statically typed, while foreign modules, callables, attributes, and results use the <code>pyobject</code> type.</p>
-<p>Runic aliases are <code>ßøêßøáßÜ¬ßøÆßÜÀßÜ╗ßøûßÜ│ßøÅ</code> for <code>pyobject</code>, <code>ßøêßøáßøüßøùßøêßøƒßÜ▒ßøÅ</code> for <code>pyimport</code>, and <code>ßøùßÜ½ßÜÀßÜ╗ßÜúßøÜ</code> for its <code>module</code> parameter. The native import-statement aliases are <code>ßøüßøùßøêßøƒßÜ▒ßøÅ</code>, <code>ßøêßøáßÜªßÜúßÜ¥</code>, and <code>ßÜ½ßøï</code> for <code>import</code>, <code>python</code>, and <code>as</code> respectively.</p>
+<p>Runic aliases are <code>ᛈᛠᚪᛒᚷᚻᛖᚳᛏ</code> for <code>pyobject</code>, <code>ᛈᛠᛁᛗᛈᛟᚱᛏ</code> for <code>pyimport</code>, and <code>ᛗᚫᚷᚻᚣᛚ</code> for its <code>module</code> parameter. The native import-statement aliases are <code>ᛁᛗᛈᛟᚱᛏ</code>, <code>ᛈᛠᚦᚣᚾ</code>, and <code>ᚫᛋ</code> for <code>import</code>, <code>python</code>, and <code>as</code> respectively.</p>
 <p>Python modules can be imported with a native statement:
 <code>import python "math" as math;</code>
 This is syntactic sugar for a statically typed <code>pyobject</code> declaration initialized through <code>pyimport()</code>:
@@ -781,9 +781,9 @@ The module name must be a string literal and <code>as</code> must provide a norm
 <li>Returns whether the integer is less than <code>value</code>.</li>
 <li><code>bool between(any lower, any upper)</code></li>
 <li>Returns whether the integer is between two values. If a boundary is provided as an integer, that boundary is inclusive; if it is provided as a string, that boundary is exclusive.
-    <code>5.between(1, 6) = [1, 6] = 1 Ôëñ 5 Ôëñ 6
-    5.between("1", 6) = (1, 6] = 1 &lt; 5 Ôëñ 6
-    5.between(1, "6") = [1, 6) = 1 Ôëñ 5 &lt; 6
+    <code>5.between(1, 6) = [1, 6] = 1 ≤ 5 ≤ 6
+    5.between("1", 6) = (1, 6] = 1 &lt; 5 ≤ 6
+    5.between(1, "6") = [1, 6) = 1 ≤ 5 &lt; 6
     5.between("1", "6") = (1, 6) = 1 &lt; 5 &lt; 6</code></li>
 </ul>
 <h3 id="string-methods">String methods</h3>
@@ -858,7 +858,7 @@ The module name must be a string literal and <code>as</code> must provide a norm
 <li>Removes all actual <code>nil</code> values from the list while preserving the order of all remaining items.</li>
 <li>On a list whose element type cannot contain <code>nil</code>, this is normally a no-op.
     <code>[1, 2, 3, nil, 4, nil, 5]
-    Ôåô
+    ↓
     [1, 2, 3, 4, 5]</code></li>
 <li><code>list(T) copy()</code></li>
 <li>Returns a deep copy of the list.</li>
@@ -941,7 +941,7 @@ The module name must be a string literal and <code>as</code> must provide a norm
 <li>Internal empty slots are not Futhorc <code>nil</code> and are unaffected.</li>
 <li>On an array whose element type cannot contain <code>nil</code>, this is normally a no-op.
     <code>&lt;1, 2, 3, nil, 4, nil, 5&gt;
-    Ôåô
+    ↓
     &lt;1, 2, 3, 4, 5&gt;</code></li>
 <li><code>arr(T, N) copy()</code></li>
 <li>Returns a deep copy of the array.</li>
