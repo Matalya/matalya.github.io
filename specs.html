@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Futhorc — The Futhorc Programming Language</title>
+
+  <style>
+    :root {
+      --background: #12110f;
+      --surface: #1c1a17;
+      --main-ink: #ccc5ba;
+      --muted-text: #968b8c;
+      --secondary-ink: #a58c6b;
+      --accent: #968b8c;
+      --border: #3b3731;
+      --code-background: #0d0c0b;
+    }
+
+    :root[data-theme="light"] {
+      --background: #ccc5ba;
+      --surface: #ded8cf;
+      --main-ink: #12110f;
+      --muted-text: #686258;
+      --secondary-ink: #2d2723;
+      --accent: #968b8c;
+      --border: #aaa298;
+      --code-background: #bab2a8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--main-ink);
+      font-family: "Source Serif 4", Georgia, serif;
+      line-height: 1.6;
+    }
+
+    code,
+    pre,
+    .runes {
+      font-family: "JetBrains Mono", Consolas, monospace;
+    }
+
+    a {
+      color: var(--secondary-ink);
+    }
+
+    a:hover {
+      color: var(--main-ink);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem max(5vw, 1.5rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      color: var(--main-ink);
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .brand .runes {
+      color: var(--secondary-ink);
+      margin-right: 0.5rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--main-ink);
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 0.45rem 0.7rem;
+      font: inherit;
+    }
+
+    button:hover {
+      border-color: var(--secondary-ink);
+    }
+
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 8rem 1.5rem 6rem;
+      text-align: center;
+    }
+
+    .hero-rune {
+      color: var(--secondary-ink);
+      font-size: clamp(5rem, 15vw, 10rem);
+      line-height: 1;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--main-ink);
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 1rem 0;
+      font-size: clamp(3rem, 8vw, 6rem);
+      letter-spacing: 0.05em;
+    }
+
+    .tagline {
+      color: var(--muted-text);
+      font-size: 1.25rem;
+    }
+
+    .button-link {
+      display: inline-block;
+      margin: 1.5rem 0.4rem 0;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--secondary-ink);
+      color: var(--main-ink);
+      text-decoration: none;
+    }
+
+    .button-link:hover {
+      background: var(--secondary-ink);
+      color: var(--background);
+    }
+
+    .docs {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 760px);
+      justify-content: center;
+      gap: 3rem;
+      padding: 4rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    aside {
+      position: sticky;
+      top: 1rem;
+      height: calc(100vh - 2rem);
+      overflow-y: auto;
+      padding-right: 1rem;
+    }
+
+    aside a {
+      display: block;
+      margin: 0.45rem 0;
+      color: var(--muted-text);
+      text-decoration: none;
+    }
+
+    aside a:hover {
+      color: var(--main-ink);
+    }
+
+    aside .sub-link {
+      margin-left: 1rem;
+      font-size: 0.92rem;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 1rem;
+      background: var(--code-background);
+      border-left: 3px solid var(--accent);
+      color: var(--main-ink);
+    }
+
+    footer {
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted-text);
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-wrap: wrap;
+      }
+
+      .docs {
+        display: block;
+      }
+
+      aside {
+        position: static;
+        margin-bottom: 3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="#">
+      <span class="runes">ᚠᚢᚦᚩᚱᚳ</span>FUTHORC
+    </a>
+
+    <nav>
+      <a href="#documentation">Documentation</a>
+      <a href="examples.html">Examples</a>
+      <a href="https://github.com/Matalya/futhorc">Source</a>
+      <button id="theme-toggle" type="button">Light mode</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-rune runes">ᚦ</div>
+    <h1>Futhorc</h1>
+    <p class="tagline">
+      A statically typed hobby programming language with runic aliases
+      and a bridge to Python’s ecosystem.
+    </p>
+
+    <a class="button-link" href="#documentation">Read the specification</a>
+    <a class="button-link" href="examples.html">Browse examples</a>
+  </section>
+
+  <section class="docs" id="documentation">
+  <aside>
+    <strong>Documentation</strong>
+
+    <a href="#quick-rundown">Quick rundown</a>
+
+    <a href="#types">Types</a>
+    <a class="sub-link" href="#truthiness">Boolean operations and truthiness</a>
+    <a class="sub-link" href="#collections">Collections</a>
+    <a class="sub-link" href="#dictionaries">Dictionaries</a>
+    <a class="sub-link" href="#heterogeneous-arrays">Heterogeneous arrays</a>
+    <a class="sub-link" href="#structs">Structs</a>
+    <a class="sub-link" href="#enumerations">Enumerations</a>
+
+    <a href="#operators">Operators</a>
+    <a href="#flow-control">Flow control</a>
+    <a href="#functions">Functions</a>
+    <a href="#variable-declarations">Variable declarations</a>
+    <a class="sub-link" href="#scope">Scope</a>
+    <a class="sub-link" href="#any">any</a>
+
+    <a href="#file-handling">File handling</a>
+    <a href="#native-modules">Native modules</a>
+    <a href="#python-interoperability">Python interoperability</a>
+
+    <a href="#built-ins">Built-ins</a>
+    <a class="sub-link" href="#conversions">Conversions</a>
+    <a class="sub-link" href="#verification">Verification functions</a>
+    <a class="sub-link" href="#integer-methods">Integer methods</a>
+    <a class="sub-link" href="#string-methods">String methods</a>
+    <a class="sub-link" href="#list-methods">List methods</a>
+    <a class="sub-link" href="#array-methods">Array methods</a>
+    <a class="sub-link" href="#set-methods">Set methods</a>
+    <a class="sub-link" href="#dictionary-methods">Dictionary methods</a>
+    <a class="sub-link" href="#functional">Functional</a>
+    <a class="sub-link" href="#builtin-file-handling">File handling</a>
+    <a class="sub-link" href="#builtin-python">Python interoperability</a>
+  </aside>
+
+    <main>
+      <section id="getting-started">
+        <h2>Getting started</h2>
+        <p>
+          Futhorc programs use the <code>.futhorc</code> or <code>.þ</code>
+          extension.
+        </p>
+      </section>
+
+<h2>links</h2>
+<a href="https://valhyr.com/pages/rune-converter"> english to runes converter</a>
+<br>
+<a href="https://www.harysdalvi.com/futhorc">webapp runes keyboard</a>
+<h2 id="quick-rundown">Quick rundown</h2>
+<h3>Types</h3>
+<ul>
+<li><code>int</code>, <code>float</code>, <code>char</code>, <code>str</code>, <code>bool</code>, <code>any</code>, <code>nil</code>, <code>uninitialized</code></li>
+</ul>
+<h3>Collections</h3>
+<ul>
+<li><code>list(t) [1, 2, 3]</code></li>
+<li><code>arr(t, n) &lt;1, 2, 3&gt;</code></li>
+<li><code>arr(t1, t2 * count, ...) &lt;value1, value2, ...&gt;</code></li>
+<li><code>set(t) (1, 2, 3)</code></li>
+<li><code>dict(k, v) {key -&gt; value;}</code></li>
+<li><code>enum(t) my_var = (NAME = ?value;)</code></li>
+<li><code>struct MyType = {?const type field = ?value;}</code></li>
+</ul>
+<h3>Operators</h3>
+<ul>
+<li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>** ^</code>, <code>%</code>, <code>//</code></li>
+<li><code>==</code>, <code>!= ≠</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;= ≥</code>, <code>&lt;= ≤</code></li>
+<li><code>not</code>, <code>and</code>, <code>or</code>, <code>xor</code></li>
+</ul>
+<h3>Control flow</h3>
+<ul>
+<li><code>if () {} elsif () {} else {}</code></li>
+<li><code>for (i from a to b) {}</code></li>
+<li><code>foreach (item in collection) {}</code></li>
+<li><code>while () {}</code></li>
+<li><code>until () {}</code></li>
+<li><code>break;</code>, <code>continue;</code></li>
+</ul>
+<h3>Assignment</h3>
+<ul>
+<li><code>?new ?global ?const type my_var = value;</code></li>
+</ul>
+<h3>Returns</h3>
+<ul>
+<li><code>return</code></li>
+</ul>
+<h2 id="types">Types:</h2>
+<ul>
+<li><strong>integer</strong>: <code>int</code> 1 2 5 67</li>
+<li><strong>character</strong>: <code>char</code> 'a' 'B' '1' '!'</li>
+<li><strong>string</strong>: <code>str</code> "hello" "oh" "why me"</li>
+<li><strong>composite strings</strong>: with a <code>c</code> prefix, you can put variables between curly brackets and they won't be treated as string literals. Example:
+    <code>str ah = "Hello"
+    print("{ah}, world", end = " ")
+    print(c"{ah}, world")
+    &gt;&gt; {ah}, world Hello, world</code><br>
+    Literal portions use the same escapes as ordinary strings, including <code>\n</code>, <code>\r</code>, <code>\t</code>, <code>\xNN</code>, and <code>\uNNNN</code>. Use <code>\{</code> and <code>\}</code> for braces that should be printed rather than interpreted as interpolation delimiters.</li>
+<li><strong>floating point number</strong>: <code>float</code> 1.0 2.5 0.30000002</li>
+<li><strong>boolean number</strong>: <code>bool</code> <code>true</code> <code>false</code></li>
+<li><strong>type-flexible</strong>: <code>any</code></li>
+<li><strong>null</strong>, <strong>none</strong>, <strong>nothing</strong>: <code>nil</code></li>
+<li><strong>uninitialized</strong>: <code>uninitialized</code><ul>
+<li>special meta-type to mark variables as uninitialized and enable special behavior and circumvent the type checker</li>
+</ul>
+</li>
+</ul>
+<h3 id="truthiness">Boolean operations and truthiness:</h3>
+<p>Truthiness can only be accessed with the built-in <code>bool()</code> function, that gets any data as its argument and returns its truthy value. Truthiness can otherwise not be accessed, and instead explicit boolean values must be used in logical operations.
+- <strong>Comparisons</strong> like <code>==</code>, <code>&lt;</code> and <code>&gt;=</code> can take numeric values (<code>int</code>, <code>float</code>), as well as boolean values <code>true</code> and <code>false</code>.
+- <strong>Logic operators</strong> like <code>and</code>, <code>or</code> and <code>xor</code> can only be performed on strict boolean values, or type-casted non-boolean values through the <code>bool()</code> function.
+  - <code>5 and false</code> ❌
+  - <code>bool(5) and false</code> ✅</p>
+<h3 id="collections">Collections:</h3>
+<ul>
+<li>list: <code>list(type)</code> [1, 2, 3] (mutable, dynamically resizable)</li>
+<li>array: <code>arr(t, n)</code> &lt;1, 2, 3&gt; (mutable, non-dynamically resizable)</li>
+<li>set: <code>set(t)</code> (1, 2, 3) (inmutable)</li>
+<li>dictionary: <code>dict(k, v)</code> <code>{key -&gt; value;}</code> (mutable, dynamically resizable)</li>
+<li>item: <code>collection[n]</code></li>
+<li>
+<p>slicing: <code>collection[a:b]</code> (zero-index, b-exclusive)</p>
+</li>
+<li>
+<p><em>mutable: can the items of the collection be changed/added upon?</em></p>
+</li>
+<li><em>resizable: can the collection be dynamically resized with each insertion and deletion?*</em></li>
+<li><em>rebindable: can the variable be reassigned to something else?</em>
+<table>
+  <thead>
+    <tr>
+      <th>Collection</th>
+      <th>Mutable</th>
+      <th>Resizable</th>
+      <th>Rebindable</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>list</code></td><td>✅</td><td>✅</td><td>✅</td></tr>
+    <tr><td><code>arr</code></td><td>✅</td><td>❌</td><td>✅</td></tr>
+    <tr><td><code>set</code></td><td>❌</td><td>❌</td><td>✅</td></tr>
+    <tr><td><code>dict</code></td><td>✅</td><td>✅</td><td>✅</td></tr>
+    <tr><td><code>const list</code></td><td>✅</td><td>✅</td><td>❌</td></tr>
+    <tr><td><code>const arr</code></td><td>✅</td><td>❌</td><td>❌</td></tr>
+    <tr><td><code>const set</code></td><td>❌</td><td>❌</td><td>❌</td></tr>
+    <tr><td><code>const dict</code></td><td>✅</td><td>✅</td><td>❌</td></tr>
+  </tbody>
+</table>
+* arrays are not dynamically resizable, but they can be resized with the methods listed further down. The capacity is runtime allocation.
+* Futhorc sets are immutable, ordered collections that permit duplicate elements; they behave like immutable lists rather than mathematical sets.</li>
+</ul>
+<h3 id="dictionaries">Dictionaries</h3>
+<p>Dictionaries are mutable, insertion-ordered collections of key-value pairs. Their type is <code>dict(K, V)</code>, where <code>K</code> is the key type and <code>V</code> is the value type. Dictionary literals use <code>-&gt;</code> between each key and value and semicolons between entries; the final semicolon is optional.</p>
+<p>The runic type alias is <code>ᛞᛁᚳᛏ</code>. Dictionary method aliases are <code>ᛚᛖᛝᚦ</code>, <code>ᚷᛖᛏ</code>, <code>ᚻᚫᛋ</code>, <code>ᚱᛁᛗᚣᚠ</code>, <code>ᚳᛁᛁᛋ</code>, <code>ᚠᚫᛚᛄᚣᛋ</code>, <code>ᛠᛏᛖᛗᛋ</code>, <code>ᚳᛚᛁᚢᚱ</code>, and <code>ᚳᚪᛈᛁ</code> for <code>length</code>, <code>get</code>, <code>has</code>, <code>remove</code>, <code>keys</code>, <code>values</code>, <code>items</code>, <code>clear</code>, and <code>copy</code>, respectively.</p>
+<pre><code>dict(str | int, int) scores = {
+    "Ada" -&gt; 10;
+    "Grace" -&gt; 20;
+    3 -&gt; 30
+};
+
+print(scores["Ada"]); # 10
+scores["Linus"] = 40; # creates a new entry
+scores["Ada"] += 5;   # updates an existing entry</code></pre>
+<p>Direct indexing with a missing key is a runtime error. <code>get()</code> provides nullable or default-backed access. Dictionaries cannot be sliced. <code>foreach (key in dictionary)</code> iterates keys in insertion order, and <code>index(key)</code> reports the key's insertion index within that iteration.</p>
+<p>Keys must be hashable. Supported statically known key types are <code>int</code>, <code>float</code>, <code>str</code>, <code>char</code>, <code>bool</code>, <code>nil</code>, enum types, and <code>pyobject</code>; unions of hashable types are also supported. <code>any</code> in key position means any value that is hashable at runtime, not literally every Futhorc value. Lists, arrays, sets, dictionaries, files, and structs are not valid keys. A <code>pyobject</code> key is accepted only when its wrapped Python value is hashable.</p>
+<p>Futhorc keeps key types distinct: <code>true</code>, <code>1</code>, and <code>1.0</code> may coexist as three different keys. Dictionary equality compares key-value contents and does not depend on insertion order. Reassigning an existing key does not move it to the end.</p>
+<p>An empty dictionary may be written as <code>{}</code> when its declared variable type is a concrete <code>dict(K, V)</code>. The constructor <code>dict(K, V)</code> is unambiguous in every expression context and also creates an empty dictionary.</p>
+<h3 id="heterogeneous-arrays">Heterogeneous arrays</h3>
+<p>Heterogeneous arrays are fixed positional schemas: compact, unnamed structs whose fields are addressed by index. Every slot has its own declared type.</p>
+<pre><code>arr(int, str, bool) data = &lt;10, "hello"&gt;;
+
+int number = data[0];
+str greeting = data[1];
+data[2] = true;</code></pre>
+<p>The schema above has capacity <code>3</code>, inferred from its three type entries. Initializers may occupy any prefix of the schema, including the empty prefix. Unoccupied slots retain their declared types but cannot be read until initialized. Assigning at <code>length()</code> initializes the next slot; assigning beyond it is an error because heterogeneous arrays cannot contain gaps.</p>
+<p>A type followed by <code>*</code> and a positive integer declares several consecutive slots of that type. Primitive, collection, enum, and struct types are all accepted:</p>
+<pre><code>arr(Person * 2, int, str * 3) record;</code></pre>
+<p>This expands to two <code>Person</code> slots, one <code>int</code> slot, and three <code>str</code> slots. Its capacity is inferred as <code>6</code>. An explicit final capacity is optional, but when supplied it must equal the expanded schema exactly:</p>
+<pre><code>arr(Person * 2, int, str * 3, 6) valid;
+arr(Person * 2, int, str * 3, 5) invalid; # schema/capacity error</code></pre>
+<p>An uncounted type contributes exactly one slot. Counts must be positive. The <code>type * count</code> syntax is contextual to an array type, so names such as <code>Person3</code> remain ordinary, unambiguous type names.</p>
+<p>A constant non-negative index has its precise positional type. A runtime-computed or negative index has the union of all types in the schema and is checked against the selected slot at runtime. Heterogeneous array schemas are part of static type identity: <code>arr(int, str)</code> and <code>arr(str, int)</code> are different types.</p>
+<p>Operations that shift slots or alter capacity would invalidate the schema. Consequently, heterogeneous arrays support <code>length</code>, <code>capacity</code>, <code>append</code>, <code>replace_at</code>, <code>shorten</code>, search methods, <code>locate</code>, <code>copy</code>, and <code>join</code> when every slot is textual. They do not support <code>resize</code>, <code>insert</code>, <code>prepend</code>, <code>remove_at</code>, <code>shave</code>, <code>compress</code>, <code>fill</code>, <code>skintight</code>, or <code>shrink_to_fit</code>. Slicing is supported when its bounds are constant non-negative integers and produces the corresponding sliced schema.</p>
+<h3 id="structs">Structs</h3>
+<p>Structs are named custom types that bundle an assortment of declared variable fields with their own types. A <code>struct</code> can hold data of any type. The basic structure is:
+```
+struct StructType {
+  type field_name;
+  type field_name = default_value;</p>
+<p>type func(StructType self, type arg) {
+    # func body
+  }
+}</p>
+<p>Example:</p>
+<h3>Declaration and instantiation</h3>
+<p>
+struct Person {
+    str name;
+    int age;
+    str citizen;
+    int height;
+    float weight;
+    list(str) interests;</p>
+<pre><code>nil grow_up(Person self, int years) {
+  self.age += years;
+}
+
+Person whoIsOlder(Person a, Person b) {
+  if (a.age &gt; b.age) {
+    return a;
+  } else {
+    return b;
+  }
+}
+<p>}</p>
+Person Lucas = {
+    name = "Lucas";
+    age = 17;
+    citizen = "Argentine";
+    height = 175;
+    weight = 82.9;
+    interests = ["rock", "pc gaming", "football", "girls"];
+}</code></pre>
+<h2>in-line</h2>
+<p><code>func(Person {name = "Lucas"; ...})</code>
+Notice how the named type for the aggregated data isn't one of the contained field types but a custom-named one. This integration with the type checker is the biggest advantage structs offer.</p>
+A few ground rules to keep in consideration:
+<ul>
+<li>Methods are implemented as syntax sugar over free functions. <code>Lucas.grow_up(5)</code> gets resolved to <code>Person::grow_up(Lucas, 5)</code>.</li>
+<li>An instance method is any function whose first parameter is <code>StructType self</code>; the StructType is mandatory for consistency with the rest of the language, but <code>self</code> is a reserved keyword. Otherwise, the function is considered a static method. For example, <code>whoIsOlder(Person a, Person b)</code> would be callable only as <code>Person.whoIsOlder(Lucas, Marcos)</code> instead of <code>Lucas.whoIsOlder(Lucas, Marcos)</code>.</li>
+<li>A bare <code>self</code> parameter is invalid. Writing <code>nil restock(self, int amount) {}</code> produces a specific missing-type error suggesting the required form, such as <code>nil restock(Product self, int amount) {}</code>.</li>
+<li>Uninitialized fields with no default raises an error.</li>
+<li>Re-initializing fields (for example, if you defined <code>age</code> twice) raise an error</li>
+<li>Initializing fields not present in the definition raises an error.</li>
+<li>Struct literals behave as expressions and evaluate to the newly created object without requiring it to be bound to a variable.</li>
+</ul>
+<h3>Accessing</h3>
+<pre><code>
+print(Lucas.age)
+print(Lucas.interests[1])
+17
+pc gaming
+</code></pre>
+<h3>Printing</h3>
+<p>Printing a struct instance, interpolating it into a composite string, or converting it with <code>str()</code> uses a field-oriented representation:
+<code>StructType { fieldName = value, otherField = value }</code></p>
+<p>Fields are printed in their declaration order. Values use their normal Futhorc display form recursively, so nested collections and structs are displayed within the containing struct. Strings are displayed without surrounding quotes.</p>
+<pre><code>
+struct Product {
+    str name;
+    float price;
+    int stock;
+}
+Product coffee = Product.new("Coffee", 4.5, 3);
+print(coffee);
+
+Product { name = Coffee, price = 4.5, stock = 3 }
+</code></pre>
+<h3>Default, constant and mandatory fields</h3>
+<p><pre><code>enum Clearance = (
+    LEVEL_ONE;
+    LEVEL_TWO;
+    LEVEL_THREE;
+    LEVEL_FOUR;
+    MAXIMUM_LEVEL;
+)
+struct Employee {
+    str name;
+    const int id;
+    Clearance clearance = LEVEL_ONE;
+    const str manual = EMPLOYEE_MANUAL;
+}
+Employee johnSmith = {
+    name = "John Smith";
+    id = 25684978
+}</code></pre></p>
+<p>The ID cannot be changed because it's a security measure, so it's assigned as a constant. This constant, in turn, is initialized upon instanciation. Clearance level is assumed to be the lowest possible unless stated otherwise. Finally, all employees must carry the employee manual, so it is assigned automatically and cannot be reassigned.</p>
+<h3>Built-in functions and equality</h3>
+All structs come with several important functions that enable certain functionalities. 
+- <code>StructType StructType.new(*args)</code>: creates a new instance of the struct
+- <code>StructType structInstance.copy()</code>: creates a deep copy of the struct's instance
+- <code>bool structInstanceA.resembles(structInstanceB)</code>: makes a deep comparison of the contents of A and B.
+<pre><code>
+struct Sample {
+  int sample;
+}
+Sample a = Sample.new(1)
+Sample b = a
+Sample c = a.copy()
+print(a == b)         # true
+print(a == c)         # false
+print(a.resembles(c)) # true
+</code></pre>
+- Equality of structs is based on memory identity (Like Python's<code>is</code> keyword).
+<h3 id="enumerations">Enumerations</h3>
+<p>Enumerations (Abbreviated as enums) are a closed collection of discrete data instances related by their custom named type.
+<code>enum(int) Directions = (
+    UP = 0;
+    DOWN = 1;
+    LEFT = 2;
+    RIGHT = 3;
+)</code>
+All of them have a unified type of int so they don't need to have it specified inline.</p>
+Enums support auto-incremented values. To do this, you have to not define a value on all fields, and they'll be initialized with + 1 from the previous one. By default the first field will start at 0, but you can define the initial value instead. Enums are always constants and cannot be reassigned, even with the <code>new</code> keyword.
+<pre><code>
+enum(int) Positions = (
+    FIRST = 1;
+    SECOND; #2
+    THIRD; #3
+    FOURTH; #4
+    FIFTH; #5
+)
+enum(int) Weather = (
+    SUNNY; #0
+    RAINY; #1
+    STORMY; #2
+)
+enum(str) Color = (
+    YELLOW = "yellow";
+    BLACK = "black";
+    GREEN = "green";
+    RED = "red";
+    BLUE = "blue"
+)
+</code></pre>
+In a similar vein, enums create a custom type whose valid values can be checked up against the known valid values specified at the enum definition. This way: <code>Weather CLOUDY = 3;</code> will result in an error, becaus even though it's an int as specified, it's an invalid value for the <code>Weather</code> type.
+<h2 id="operators">Operators</h2>
+<h3>Arithmetic operators:</h3>
+<ul>
+<li><code>+</code>: addition</li>
+<li><code>-</code>: substraction</li>
+<li><code>*</code>: multiplication</li>
+<li><code>/</code>: division</li>
+<li><code>**</code> (<code>^</code>): exponentiation</li>
+<li><code>%</code>: modulo, division reminder</li>
+<li><code>//</code>: integer division, floored division</li>
+</ul>
+<h3>Boolean operators:</h3>
+<ul>
+<li><code>==</code>: equals (No type coercion)</li>
+<li><code>!=</code> (<code>≠</code>): does not equal (No type coercion)</li>
+<li><code>&gt;</code>: greater than</li>
+<li><code>&lt;</code>: less than</li>
+<li><code>&gt;=</code> (<code>≥</code>): greater or equal than</li>
+<li><code>&lt;=</code> (<code>≤</code>): less or equal than
+<code>i|o i|o
+`not` 1|0 0|1
+       A|B|AB A|B|AB A|B|AB A|B|AB
+`and`  0|0|0; 1|0|0; 0|1|0; 1|1|1
+`or`   0|0|0; 1|0|1; 0|1|1; 1|1|1
+`xor`  0|0|0; 1|0|1; 0|1|1; 1|1|0</code></li>
+</ul>
+<h2 id="flow-control">Flow control:</h2>
+<ul>
+<li><code>if(cond){} elsif(cond) {} else{}</code></li>
+<li><code>while(star/cont_cond){}</code> (checks bef exe)</li>
+<li><code>until(stop_cond){}</code> (checks aft exe)</li>
+<li><code>for (i from a to b){}</code> (b-exclusive)</li>
+<li><code>foreach(item in collection){}</code></li>
+<li>⚠️ each item is an object with its index attached. It's not identical to <code>for (i from 0 to length(collection)){collection[i]}</code> as that simply returns the item. The object behaves otherwise like its value, except that certain functions like <code>index()</code> can extract and return the index</li>
+<li><code>break;</code> immediately exits the nearest enclosing loop.</li>
+<li><code>continue;</code> skips the rest of the current iteration of the nearest enclosing loop. In an <code>until</code> loop, its stop condition is still evaluated before the next iteration.</li>
+</ul>
+<p><code>break</code> and <code>continue</code> may only appear lexically inside a loop in the same function or method. A function declared inside a loop cannot use them to control that outer loop.</p>
+<p>Their runic aliases are <code>ᛒᚱᛠᚳ</code> and <code>ᚳᚢᚾᛏᛁᚾᛄᚣ</code>, respectively.</p>
+<h2 id="functions">Functions:</h2>
+<ul>
+<li><code>f(x)</code>: function <code>f(x)</code> call</li>
+<li><code>t f(x){}</code>: function <code>f(x)</code> definition, with a return of type t</li>
+<li><code>return [expression]</code>: return statement</li>
+</ul>
+<h2 id="variable-declarations">Variable declarations:</h2>
+<ul>
+<li><code>int i = 5;</code></li>
+<li><code>char c = 'c';</code></li>
+<li><code>str hello = "hello";</code></li>
+<li><code>list(int) int_list = [1, 2, 3];</code></li>
+<li><code>list(char) char_list = ['h','e','l','l','o'];</code></li>
+<li><code>arr(str, 3) names = &lt;"john", "sarah", "arthur"&gt;;</code></li>
+<li><code>set(int) magic_numbers = (35, 55, 75)</code></li>
+<li><code>const</code>: prevents the variable from being reassigned (Though mutable collections can still be edited)
+<code>int x;
+str x; # this errors</code></li>
+<li><code>global</code>: places the variable in the global scope instead of the current local scope.
+```
+nil f(){
+    a += 1;</li>
+</ul>
+<h2>b += 1;</h2>
+<pre><code>int b = 6;
+print(c"b: {b}");
+global int c = 7;
+</code></pre>
+<p>}</p>
+<p>global int a = 4
+int b = 5
+f()  # a becomes 5, b would error @ line 3 if it wasn't commented
+print(c"{a}, {c}")</p>
+<blockquote>
+<blockquote>
+<p>b: 6
+5, 7
+<code>- the order of all three assignment keywords is `new global const int var_name`.
+- `new`: allows the programmer to redeclare variables.</code>
+int x = 5;
+str x = "hi" # errors
+new str x = "hi" # all good
+```</p>
+</blockquote>
+</blockquote>
+<h3 id="scope">Scope</h3>
+<p>Futhorc uses function-level lexical scope. Function bodies create local scopes; control-flow bodies do not. Variables declared within control-flow bodies are added to the nearest containing function scope, or to the global scope when no function contains them. Their initialization remains conditional on whether execution reaches the declaration.</p>
+<h3 id="any"><code>any</code></h3>
+<p><code>any</code> is close to TypeScript's <code>unknown</code>. In practice, a function with a return type of <code>any</code> can only be assigned to variables with a type of <code>any</code>, but <code>any</code> can take on any type. However, performing operations on an <code>any</code>-tagged variable requires you to narrow it down via conversion or type-checking using <code>is_*</code> functions.</p>
+<h2 id="file-handling">File handling</h2>
+<p>Futhorc provides Python-backed text file handling through the built-in <code>File</code> type. Python's mature text I/O implementation supplies buffering, newline conversion, character encoding, seeking, and operating-system integration, while Futhorc supplies static types and source-positioned runtime diagnostics.</p>
+<p>Files are opened with <code>open()</code>. Relative paths are resolved from the process working directory; absolute paths are used directly. The default encoding is UTF-8.</p>
+<p>Printing a <code>File</code>, interpolating it into a composite string, or converting it with <code>str()</code> displays its supplied path, mode, and closed state:</p>
+<pre><code>File { path = examples/notes.txt, mode = r, closed = false }</code></pre>
+<p>Supported text modes are:
+- <code>"r"</code>: read an existing file.
+- <code>"w"</code>: write a file, truncating existing contents.
+- <code>"a"</code>: append to the end of a file.
+- <code>"x"</code>: create a new file and fail if it already exists.
+- <code>"r+"</code>, <code>"w+"</code>, and <code>"a+"</code>: corresponding modes that permit both reading and writing.</p>
+<p>Binary modes such as <code>"rb"</code> and <code>"wb"</code> are not supported because Futhorc does not yet have a <code>bytes</code> type.</p>
+<p>Files should be closed explicitly with <code>close()</code> when no longer needed. The interpreter also closes every remaining open file when program execution ends, including when execution ends because of a runtime error.</p>
+<p><code>tell()</code> returns an opaque text-stream position. In particular, it is not guaranteed to equal a character count or UTF-8 byte count. A position returned by <code>tell()</code> can safely be passed back to <code>seek()</code>.</p>
+<p>Opening failures, permission errors, invalid operations, encoding failures, and operations on closed files produce Futhorc runtime errors. File contents are not automatically serialized into Futhorc values; programs read and write strings and lists of strings explicitly.</p>
+<h2 id="native-modules">Native modules</h2>
+<p>Each <code>.futhorc</code> or <code>.þ</code> source file is a module. Native imports preserve Futhorc's static types across file boundaries:</p>
+<pre><code>import tools;
+import tools as t;
+from tools import helper;
+from tools import helper as h;</code></pre>
+<p><code>import tools;</code> binds the module object as the constant <code>tools</code>. <code>import tools as t;</code> chooses another binding name. A <code>from</code> import binds one exported value or type directly; <code>as</code> can rename it. Imported variables, functions, structs, and enums retain their declared types, so calls, assignments, member access, and nominal struct identity are still checked statically.</p>
+<p>Module names are single identifiers and resolve to files directly inside the entry source file's directory. For example, <code>import people;</code> searches for <code>people.þ</code> and <code>people.futhorc</code>. It is an error when neither candidate exists or when both exist. Dots retain their ordinary member-access meaning and are not translated into filesystem separators; use <code>from world import people;</code> to import the exported member <code>people</code> from module <code>world</code>. Native imports require execution from a source file because an in-memory source string without a path has no module root.</p>
+<p>Every top-level variable, function, struct, enum, enum member, or imported binding is exported. Module objects expose exported values and functions through member access, such as <code>tools.answer</code> or <code>tools.calculate()</code>. Import types directly with <code>from tools import Result;</code> before using them in declarations or constructors.</p>
+<p>A module has its own global environment and is initialized on its first executed import. The initialized module is cached, so importing it again does not rerun its top-level statements. <code>from</code> imports capture the exported value when the import statement executes, while member access reads through the module environment. Circular imports are rejected with the import chain in the diagnostic.</p>
+<p>The runic aliases are <code>ᛁᛗᛈᛟᚱᛏ</code>, <code>ᚠᚱᛟᛗ</code>, and <code>ᚫᛋ</code> for <code>import</code>, <code>from</code>, and <code>as</code> respectively.</p>
+<h2 id="python-interoperability">Python interoperability</h2>
+<p>Futhorc can access modules from the Python environment running the interpreter. Python interoperability is an explicitly dynamic boundary: ordinary Futhorc remains statically typed, while foreign modules, callables, attributes, and results use the <code>pyobject</code> type.</p>
+<p>Runic aliases are <code>ßøêßøáßÜ¬ßøÆßÜÀßÜ╗ßøûßÜ│ßøÅ</code> for <code>pyobject</code>, <code>ßøêßøáßøüßøùßøêßøƒßÜ▒ßøÅ</code> for <code>pyimport</code>, and <code>ßøùßÜ½ßÜÀßÜ╗ßÜúßøÜ</code> for its <code>module</code> parameter. The native import-statement aliases are <code>ßøüßøùßøêßøƒßÜ▒ßøÅ</code>, <code>ßøêßøáßÜªßÜúßÜ¥</code>, and <code>ßÜ½ßøï</code> for <code>import</code>, <code>python</code>, and <code>as</code> respectively.</p>
+<p>Python modules can be imported with a native statement:
+<code>import python "math" as math;</code>
+This is syntactic sugar for a statically typed <code>pyobject</code> declaration initialized through <code>pyimport()</code>:
+<code>pyobject math = pyimport("math");</code>
+The module name must be a string literal and <code>as</code> must provide a normal Futhorc identifier. The binding follows ordinary Futhorc declaration and function-level scope rules. Importing a missing module produces the same source-positioned runtime error as <code>pyimport()</code>.</p>
+<p><code>pyimport()</code> uses Python's normal module discovery rules and therefore sees the standard library and packages installed in the active Python environment. A <code>pyobject</code> supports dynamic member access, calls with positional or named arguments, indexing, slicing, and iteration through <code>foreach</code>. Each such operation has static result type <code>pyobject</code>; programs use explicit Futhorc conversions such as <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>, or <code>to_list()</code> when they need an ordinary Futhorc value.</p>
+<p>Futhorc primitives cross into Python as their corresponding Python primitives. Lists and arrays cross as copied Python lists, sets cross as copied Python tuples, dictionaries cross as copied Python dictionaries, and enums cross as their backing values. Mutating a copied collection in Python does not mutate the original Futhorc collection. If distinct Futhorc keys would collide under Python equality, such as <code>true</code> and <code>1</code>, conversion raises a runtime error rather than silently losing an entry. Struct conversion and callbacks from Python into Futhorc functions are not yet defined.</p>
+<p>Python exceptions are converted into source-positioned Futhorc runtime errors containing the Python exception class and message. Python interoperability is not sandboxed: imported modules have the same filesystem, network, process, and native-extension privileges as the interpreter.</p>
+<h2 id="built-ins">Built-ins:</h2>
+<p>* This documentation uses <code>?value</code> to mean "optional parameter". However, this is merely notational and is not valid Futhorc source. Parameters become optional by providing a default evaluation with <code>=</code>.</p>
+<p>In collection method signatures, <code>T</code> represents the collection's element type. In array signatures, <code>N</code> represents runtime capacity. Array capacity is not part of static type identity: <code>arr(T, 3)</code> and <code>arr(T, 8)</code> have the same static type.</p>
+<p>Collection indexes are zero-based. Negative indexes count backwards from the end of the collection:</p>
+<pre><code>collection[-n] == collection[collection.length() - n]</code></pre>
+<p>For example, <code>collection[-1]</code> accesses the last item and <code>collection[-2]</code> accesses the second-to-last item. An index outside the occupied range is a runtime error.</p>
+<p>For methods that insert at an index, <code>index == length()</code> is valid and inserts at the end. An index greater than the collection's length is an error; insertion never creates gaps filled with <code>nil</code>.</p>
+<p>Search methods return <code>nil</code> when no matching item or occurrence exists. <code>find_nth(item, number)</code> uses one-based occurrence numbering: <code>1</code> means the first occurrence, <code>2</code> the second, and so on. A <code>number</code> below <code>1</code> is a runtime error.</p>
+<p><code>copy()</code> performs a deep copy. Nested collections and structs are recursively copied. Repeated references and cycles preserve their topology: if two references in the original point to the same object, their copies point to the same copied object rather than two independent copies.</p>
+<h3 id="conversions">Non-mutating conversion functions:</h3>
+<ul>
+<li><code>int int(any ?value)</code></li>
+<li>Converts <code>value</code> to an integer.</li>
+<li>Returns <code>0</code> if omitted.</li>
+<li><code>char char(any ?value)</code></li>
+<li>Converts <code>value</code> to a character.</li>
+<li>Returns <code>'\0'</code> if omitted.</li>
+<li><code>str str(any ?value)</code></li>
+<li>Converts <code>value</code> to a string.</li>
+<li>Returns <code>""</code> if omitted.</li>
+<li><code>float float(any ?value)</code></li>
+<li>Converts <code>value</code> to a floating-point number.</li>
+<li>Returns <code>0.0</code> if omitted.</li>
+<li><code>bool bool(any value)</code></li>
+<li>Converts <code>value</code> according to its truthiness.</li>
+<li><code>list(T) list(type T, any ?value)</code></li>
+<li>Converts <code>value</code> into a list whose element type is <code>T</code>.</li>
+<li>Returns <code>[]</code> if <code>value</code> is omitted.</li>
+<li>Invocation syntax is <code>list(T, value)</code> or <code>list(T)</code>.</li>
+<li><code>arr(T, N) arr(type T, any ?value, int ?capacity)</code></li>
+<li>Converts <code>value</code> into an array whose element type is <code>T</code>.</li>
+<li>If <code>capacity</code> is omitted and <code>value</code> is provided, capacity defaults to the resulting length.</li>
+<li>If both <code>value</code> and <code>capacity</code> are omitted, returns an empty array with capacity <code>0</code>.</li>
+<li>If <code>capacity</code> is greater than the resulting length, the remaining capacity consists of internal empty slots. Empty slots are not Futhorc <code>nil</code> values and cannot be read directly.</li>
+<li>If <code>capacity</code> is smaller than the number of converted elements, excess elements are truncated and a warning is emitted.</li>
+<li>Invocation syntax is <code>arr(T, value, capacity)</code>. <code>value</code> and <code>capacity</code> may also be named, so <code>arr(T, capacity = N)</code> creates an empty array with reserved capacity.</li>
+<li><code>set(T) set(type T, any ?value)</code></li>
+<li>Converts <code>value</code> into a set whose element type is <code>T</code>.</li>
+<li>Returns <code>()</code> if <code>value</code> is omitted.</li>
+<li>Futhorc sets are ordered, immutable collections and may contain duplicate values.</li>
+<li>Invocation syntax is <code>set(T, value)</code> or <code>set(T)</code>.</li>
+<li><code>dict(K, V) dict(type K, type V, any ?value)</code></li>
+<li>Creates a dictionary whose keys have type <code>K</code> and values have type <code>V</code>.</li>
+<li>Returns an empty dictionary if <code>value</code> is omitted.</li>
+<li>Copies entries from another Futhorc dictionary or from a Python mapping held by <code>pyobject</code>.</li>
+<li>The returned dictionary is a fresh outer collection; later mutation does not affect the source.</li>
+<li>Every key and value must already match its declared type. Keys must additionally be hashable.</li>
+</ul>
+<p>These conversions always create a fresh outer collection and never mutate the source. A Futhorc collection, string, or foreign Python iterable is copied in iteration order; a non-iterable Futhorc value becomes one element. Elements are not individually coerced through primitive conversion functions: every produced element must already be compatible with <code>T</code>, otherwise conversion raises a source-positioned runtime error. Nested collection elements are checked recursively. Contained object identities are retained, so this is an outer-container copy rather than <code>copy()</code>'s recursive deep copy.</p>
+<h3>Mutating conversion functions</h3>
+<ul>
+<li><code>nil to_int(any value)</code></li>
+<li><code>nil to_char(any value)</code></li>
+<li><code>nil to_str(any value)</code></li>
+<li><code>nil to_float(any value)</code></li>
+<li><code>nil to_bool(any value)</code></li>
+<li><code>nil to_list(any value)</code></li>
+<li><code>nil to_arr(any value, int ?capacity)</code></li>
+<li>Converts <code>value</code> into an array in place.</li>
+<li>If <code>capacity</code> is omitted, capacity defaults to the resulting length.</li>
+<li>If <code>capacity</code> exceeds the resulting length, the remaining capacity consists of internal empty slots.</li>
+<li>If <code>capacity</code> is smaller than the resulting length, excess elements are truncated and a warning is emitted.</li>
+</ul>
+<h3 id="verification">Verification functions</h3>
+<ul>
+<li><code>bool is_int(any value)</code></li>
+<li><code>bool is_char(any value)</code></li>
+<li><code>bool is_str(any value)</code></li>
+<li><code>bool is_float(any value)</code></li>
+<li><code>bool is_bool(any value)</code></li>
+<li><code>bool is_list(any value)</code></li>
+<li><code>bool is_arr(any value)</code></li>
+<li><code>bool is_set(any value)</code></li>
+<li><code>bool is_dict(any value)</code></li>
+<li><code>bool is_empty(any collec)</code></li>
+<li>Returns whether the collection contains no occupied elements.</li>
+<li>Raises an error if <code>collec</code> is not a collection.</li>
+<li><code>bool is_full(arr(T, N) collec)</code></li>
+<li>Returns whether <code>collec.length() == collec.capacity()</code>.</li>
+</ul>
+<h3 id="integer-methods">Integer methods:</h3>
+<ul>
+<li><code>bool gt(int value)</code></li>
+<li>Returns whether the integer is greater than <code>value</code>.</li>
+<li><code>bool lt(int value)</code></li>
+<li>Returns whether the integer is less than <code>value</code>.</li>
+<li><code>bool between(any lower, any upper)</code></li>
+<li>Returns whether the integer is between two values. If a boundary is provided as an integer, that boundary is inclusive; if it is provided as a string, that boundary is exclusive.
+    <code>5.between(1, 6) = [1, 6] = 1 Ôëñ 5 Ôëñ 6
+    5.between("1", 6) = (1, 6] = 1 &lt; 5 Ôëñ 6
+    5.between(1, "6") = [1, 6) = 1 Ôëñ 5 &lt; 6
+    5.between("1", "6") = (1, 6) = 1 &lt; 5 &lt; 6</code></li>
+</ul>
+<h3 id="string-methods">String methods</h3>
+<ul>
+<li><code>int length()</code></li>
+<li>Returns the number of Unicode code points in the string.</li>
+<li><code>str lower()</code></li>
+<li>Returns a lowercase copy of the string.</li>
+<li><code>str upper()</code></li>
+<li>Returns an uppercase copy of the string.</li>
+<li><code>str strip(str characters = whitespace)</code></li>
+<li>Returns a copy with leading and trailing whitespace removed when <code>characters</code> is omitted.</li>
+<li>When <code>characters</code> is provided, removes any of those characters from both ends.</li>
+<li><code>list(str) split(str separator = whitespace)</code></li>
+<li>Splits on runs of whitespace when <code>separator</code> is omitted.</li>
+<li>When <code>separator</code> is provided, splits on that exact substring.</li>
+<li><code>str replace(str old, str replacement, int count = -1)</code></li>
+<li>Replaces non-overlapping occurrences of <code>old</code> from left to right.</li>
+<li>A negative <code>count</code> replaces every occurrence.</li>
+<li><code>bool contains(str substring)</code></li>
+<li>Returns whether <code>substring</code> occurs in the string.</li>
+<li><code>bool starts_with(str prefix)</code></li>
+<li>Returns whether the string begins with <code>prefix</code>.</li>
+<li><code>bool ends_with(str suffix)</code></li>
+<li>Returns whether the string ends with <code>suffix</code>.</li>
+<li><code>int | nil find(str substring)</code></li>
+<li>Returns the zero-based index of the first occurrence of <code>substring</code>, or <code>nil</code> when it is absent.</li>
+<li><code>int count(str substring)</code></li>
+<li>Returns the number of non-overlapping occurrences of <code>substring</code>.</li>
+</ul>
+<h3 id="list-methods">List methods</h3>
+<ul>
+<li><code>str join(str separator = "")</code></li>
+<li>Available only on textual lists and performs no implicit stringification.</li>
+<li><code>nil append(T item)</code></li>
+<li>Adds <code>item</code> to the end of the list.</li>
+<li><code>nil insert(T item, int index)</code></li>
+<li>Adds <code>item</code> at <code>index</code> and shifts the item previously at that index and all following items one position forward.</li>
+<li><code>index == length()</code> inserts at the end.</li>
+<li>An index outside the valid insertion range is an error.</li>
+<li><code>nil prepend(T item)</code></li>
+<li>Adds <code>item</code> at the beginning of the list and shifts all existing items one position forward.</li>
+<li><code>T replace_at(T item, int index)</code></li>
+<li>Replaces the item at <code>index</code> with <code>item</code>.</li>
+<li>Returns the previous item.</li>
+<li><code>list(T) shorten(int amount = 1)</code></li>
+<li>Removes <code>amount</code> items from the end of the list.</li>
+<li>Returns the removed items in their original order.</li>
+<li><code>T remove_at(int index)</code></li>
+<li>Removes the item at <code>index</code> and shifts all following items one position backward.</li>
+<li>Returns the removed item.</li>
+<li><code>list(T) shave(int amount = 1)</code></li>
+<li>Removes <code>amount</code> items from the beginning of the list.</li>
+<li>Shifts the remaining items backward and returns the removed items in their original order.</li>
+<li><code>int length()</code></li>
+<li>Returns the number of items in the list.</li>
+<li><code>int | nil find_first(any item)</code></li>
+<li>Returns the index of the first occurrence of <code>item</code>.</li>
+<li>Returns <code>nil</code> if no occurrence exists.</li>
+<li><code>int | nil find_nth(any item, int number)</code></li>
+<li>Returns the index of the specified occurrence of <code>item</code>.</li>
+<li><code>number</code> is one-based.</li>
+<li>Returns <code>nil</code> if that occurrence does not exist.</li>
+<li>A <code>number</code> below <code>1</code> is an error.</li>
+<li><code>int | nil find_last(any item)</code></li>
+<li>Returns the index of the last occurrence of <code>item</code>.</li>
+<li>Returns <code>nil</code> if no occurrence exists.</li>
+<li><code>T locate(int index)</code></li>
+<li>Returns the item at <code>index</code>.</li>
+<li>Negative indexes count backwards from the end.</li>
+<li><code>nil compress()</code></li>
+<li>Removes all actual <code>nil</code> values from the list while preserving the order of all remaining items.</li>
+<li>On a list whose element type cannot contain <code>nil</code>, this is normally a no-op.
+    <code>[1, 2, 3, nil, 4, nil, 5]
+    Ôåô
+    [1, 2, 3, 4, 5]</code></li>
+<li><code>list(T) copy()</code></li>
+<li>Returns a deep copy of the list.</li>
+</ul>
+<p>For both <code>shorten(amount)</code> and <code>shave(amount)</code>:
+- <code>amount == 0</code> returns an empty list and does not modify the collection.
+- <code>amount &lt; 0</code> is an error.
+- <code>amount &gt; length()</code> is an error.</p>
+<h3 id="array-methods">Array methods</h3>
+<p>Arrays have both a <strong>length</strong> and a <strong>capacity</strong>.</p>
+<p><code>str join(str separator = "")</code> is available only on textual arrays and performs no implicit stringification.</p>
+<ul>
+<li><strong>length</strong> is the number of occupied elements.</li>
+<li><strong>capacity</strong> is the number of elements the array can contain before explicit resizing is required.</li>
+<li>For homogeneous <code>arr(T, N)</code>, capacity is runtime allocation and is not part of static type identity. For heterogeneous arrays, capacity is fixed by the positional schema and the complete schema is part of static type identity.</li>
+<li>Unoccupied capacity consists of internal empty slots. Empty slots are not Futhorc <code>nil</code> values and cannot be accessed as elements.</li>
+<li>Arrays never resize automatically. Operations that would exceed capacity produce a runtime error. Homogeneous capacity may be increased explicitly; heterogeneous capacity cannot be changed because every position has a declared type.</li>
+<li>Capacity changes are visible through every alias referring to the same array.</li>
+<li>Assigning an existing array to a declaration written with a different <code>N</code> does not resize it.</li>
+</ul>
+<p>Methods that access, replace, or remove existing items require an occupied index. An index below the array's capacity may still be invalid when it refers to an empty slot.</p>
+<ul>
+<li><code>nil resize(int new_size)</code></li>
+<li>Explicitly changes the array's capacity.</li>
+<li><code>new_size &lt; 0</code> is an error.</li>
+<li><code>new_size == capacity()</code> does nothing.</li>
+<li>Increasing capacity creates additional internal empty slots and does not change length.</li>
+<li>Reducing capacity below the current length truncates elements from the end until <code>length() &lt;= new_size</code> and emits a runtime warning.</li>
+<li>Resizing to <code>0</code> is valid; any occupied elements are truncated with a warning.</li>
+<li><code>int length()</code></li>
+<li>Returns the number of occupied elements in the array.</li>
+<li><code>int capacity()</code></li>
+<li>Returns the current runtime capacity of the array.</li>
+<li><code>nil append(T item)</code></li>
+<li>Adds <code>item</code> to the end of the occupied portion of the array.</li>
+<li>Raises an error if the array is full.</li>
+<li>On a heterogeneous array, <code>item</code> must match the next slot's declared type.</li>
+<li><code>nil insert(T item, int index)</code></li>
+<li>Adds <code>item</code> at <code>index</code> and shifts the item previously at that index and all following occupied items one position forward.</li>
+<li><code>index == length()</code> inserts at the end.</li>
+<li>Raises an error if the array is full.</li>
+<li>An index greater than the current length is an error.</li>
+<li><code>nil prepend(T item)</code></li>
+<li>Adds <code>item</code> to the beginning of the array and shifts all occupied items one position forward.</li>
+<li>Raises an error if the array is full.</li>
+<li><code>T replace_at(T item, int index)</code></li>
+<li>Replaces the occupied item at <code>index</code> with <code>item</code>.</li>
+<li>Returns the previous item.</li>
+<li>Does not change length or capacity.</li>
+<li>On a heterogeneous array, <code>item</code> must match the selected slot's declared type.</li>
+<li><code>list(T) shorten(int amount = 1)</code></li>
+<li>Removes <code>amount</code> occupied items from the end of the array.</li>
+<li>Returns the removed items as a list in their original order.</li>
+<li>Does not change array capacity.</li>
+<li><code>T remove_at(int index)</code></li>
+<li>Removes the occupied item at <code>index</code>, shifts all following occupied items one position backward, and leaves an empty slot at the end of the occupied portion.</li>
+<li>Returns the removed item.</li>
+<li>Does not change capacity.</li>
+<li><code>list(T) shave(int amount = 1)</code></li>
+<li>Removes <code>amount</code> occupied items from the beginning of the array.</li>
+<li>Shifts the remaining occupied items backward and returns the removed items as a list in their original order.</li>
+<li>Does not change array capacity.</li>
+<li><code>int | nil find_first(any item)</code></li>
+<li>Returns the index of the first occurrence of <code>item</code>.</li>
+<li>Returns <code>nil</code> if no occurrence exists.</li>
+<li><code>int | nil find_nth(any item, int number)</code></li>
+<li>Returns the index of the specified occurrence of <code>item</code>.</li>
+<li><code>number</code> is one-based.</li>
+<li>Returns <code>nil</code> if that occurrence does not exist.</li>
+<li>A <code>number</code> below <code>1</code> is an error.</li>
+<li><code>int | nil find_last(any item)</code></li>
+<li>Returns the index of the last occurrence of <code>item</code>.</li>
+<li>Returns <code>nil</code> if no occurrence exists.</li>
+<li><code>T locate(int index)</code></li>
+<li>Returns the occupied item at <code>index</code>.</li>
+<li>Negative indexes count backwards from the end of the occupied elements, not from capacity.</li>
+<li><code>nil compress()</code></li>
+<li>Removes all actual <code>nil</code> values from the occupied portion of the array and shifts the remaining elements together while preserving their order.</li>
+<li>Capacity remains unchanged.</li>
+<li>Internal empty slots are not Futhorc <code>nil</code> and are unaffected.</li>
+<li>On an array whose element type cannot contain <code>nil</code>, this is normally a no-op.
+    <code>&lt;1, 2, 3, nil, 4, nil, 5&gt;
+    Ôåô
+    &lt;1, 2, 3, 4, 5&gt;</code></li>
+<li><code>arr(T, N) copy()</code></li>
+<li>Returns a deep copy of the array.</li>
+<li>The copied array initially has the same current capacity as the source array.</li>
+<li><code>nil fill(T value)</code></li>
+<li>Fills every currently unoccupied slot with <code>value</code>.</li>
+<li>Existing occupied elements are not replaced.</li>
+<li>After the operation, <code>length() == capacity()</code>.</li>
+<li>If the array is already full, the operation does nothing.</li>
+</ul>
+<pre><code>arr(int, 5) array = &lt;1, 2, 3&gt;;
+array.fill(1);
+
+# =&gt; &lt;1, 2, 3, 1, 1&gt;</code></pre>
+<ul>
+<li>A value incompatible with <code>T</code> is a type error.</li>
+<li><code>nil skintight()</code></li>
+<li>Reduces capacity until it equals length.</li>
+<li>Emits the warning: <code>warning: using internal name "skintight". Consider "shrink_to_fit()" instead, weirdo</code>.</li>
+<li><code>nil shrink_to_fit()</code></li>
+<li>Reduces capacity until it equals length without emitting the <code>skintight()</code> warning.</li>
+</ul>
+<p>For both <code>shorten(amount)</code> and <code>shave(amount)</code>:
+- <code>amount == 0</code> returns an empty list and does not modify the array.
+- <code>amount &lt; 0</code> is an error.
+- <code>amount &gt; length()</code> is an error.</p>
+<p>Slicing a homogeneous array produces a new array containing the selected occupied elements with capacity equal to its resulting length. Heterogeneous array slices require constant non-negative bounds and retain the corresponding portion of the positional schema, including unoccupied typed slots.</p>
+<h3 id="set-methods">Set methods</h3>
+<p>Futhorc sets are ordered, immutable collections. Unlike mathematical sets and sets in many other languages, Futhorc sets permit duplicate values and retain their order. Their contents cannot be added to, removed from, replaced, or reordered after construction.</p>
+<p><code>str join(str separator = "")</code> is available only on textual sets and performs no implicit stringification.</p>
+<p>A non-<code>const</code> variable containing a set may still be rebound to another set. <code>const set(T)</code> prevents that rebinding as well.</p>
+<ul>
+<li><code>int length()</code></li>
+<li>Returns the number of items in the set.</li>
+<li><code>int | nil find_first(any item)</code></li>
+<li>Returns the index of the first occurrence of <code>item</code>.</li>
+<li>Returns <code>nil</code> if no occurrence exists.</li>
+<li><code>int | nil find_nth(any item, int number)</code></li>
+<li>Returns the index of the specified occurrence of <code>item</code>.</li>
+<li><code>number</code> is one-based.</li>
+<li>Returns <code>nil</code> if that occurrence does not exist.</li>
+<li>A <code>number</code> below <code>1</code> is an error.</li>
+<li><code>int | nil find_last(any item)</code></li>
+<li>Returns the index of the last occurrence of <code>item</code>.</li>
+<li>Returns <code>nil</code> if no occurrence exists.</li>
+<li><code>T locate(int index)</code></li>
+<li>Returns the item at <code>index</code>.</li>
+<li>Negative indexes count backwards from the end.</li>
+<li><code>set(T) copy()</code></li>
+<li>Returns a deep copy of the set.</li>
+</ul>
+<h3 id="dictionary-methods">Dictionary methods</h3>
+<ul>
+<li><code>int length()</code></li>
+<li>Returns the number of key-value pairs.</li>
+<li><code>V | nil get(K key, V | nil default = nil)</code></li>
+<li>Returns the value associated with <code>key</code>.</li>
+<li>Returns <code>default</code> when the key is absent.</li>
+<li><code>bool has(K key)</code></li>
+<li>Returns whether <code>key</code> exists.</li>
+<li><code>V remove(K key)</code></li>
+<li>Removes <code>key</code> and returns its associated value.</li>
+<li>A missing key is a runtime error.</li>
+<li><code>list(K) keys()</code></li>
+<li>Returns the keys in insertion order.</li>
+<li><code>list(V) values()</code></li>
+<li>Returns the values in key insertion order.</li>
+<li><code>list(arr(K | V, 2)) items()</code></li>
+<li>Returns the entries in insertion order as two-element arrays containing each key and value.</li>
+<li><code>nil clear()</code></li>
+<li>Removes every entry.</li>
+<li><code>dict(K, V) copy()</code></li>
+<li>Returns a deep copy of the dictionary.</li>
+</ul>
+<h3 id="functional">Functional</h3>
+<ul>
+<li><code>int index(any item)</code></li>
+<li>Extracts the index attached to an item obtained through a <code>foreach</code>.</li>
+<li><code>str input(str ?preview)</code></li>
+<li>Prints the optional <code>preview</code>, then returns the contents read from standard input.</li>
+<li><code>nil print(any output, str end = "\n")</code></li>
+<li>Prints <code>output</code>.</li>
+<li><code>end</code> is appended after the output and defaults to a newline.</li>
+</ul>
+<h3 id="builtin-file-handling">File handling</h3>
+<ul>
+<li><code>File open(str path, str mode = "r", str encoding = "utf-8")</code></li>
+<li>Opens a text file. Supported modes are <code>r</code>, <code>w</code>, <code>a</code>, <code>x</code>, and their <code>+</code> variants.</li>
+<li>Binary modes are unavailable until Futhorc has a <code>bytes</code> type.</li>
+<li><code>str File.read(int | nil size = nil)</code></li>
+<li>Reads the rest of the file, or at most <code>size</code> characters when supplied.</li>
+<li><code>str File.readline(int | nil size = nil)</code></li>
+<li>Reads one line, optionally limited to <code>size</code> characters. A retained line terminator is part of the returned string.</li>
+<li><code>list(str) File.readlines()</code></li>
+<li>Reads all remaining lines, retaining their line terminators.</li>
+<li><code>int File.write(str content)</code></li>
+<li>Writes <code>content</code> at the current position and returns the number of characters accepted.</li>
+<li><code>nil File.writelines(list(str) lines)</code></li>
+<li>Writes each string exactly as supplied. Newline characters are not added automatically.</li>
+<li><code>nil File.flush()</code></li>
+<li>Flushes buffered output to the underlying stream.</li>
+<li><code>int File.seek(int offset, int origin = 0)</code></li>
+<li>Moves the stream position. <code>origin</code> uses Python-compatible values: <code>0</code> for the beginning, <code>1</code> for the current position, and <code>2</code> for the end, subject to text-stream restrictions.</li>
+<li><code>int File.tell()</code></li>
+<li>Returns an opaque text-stream position suitable for passing back to <code>seek()</code>.</li>
+<li><code>nil File.close()</code></li>
+<li>Flushes and closes the file. Calling <code>close()</code> on an already closed file does nothing.</li>
+<li><code>bool File.closed()</code></li>
+<li>Returns whether the file is closed.</li>
+<li><code>bool File.readable()</code></li>
+<li>Returns whether the selected mode permits reading.</li>
+<li><code>bool File.writable()</code></li>
+<li>Returns whether the selected mode permits writing.</li>
+<li><code>bool File.seekable()</code></li>
+<li>Returns whether the underlying stream supports seeking.</li>
+</ul>
+<p>File and encoding failures are reported as source-positioned Futhorc runtime errors.</p>
+<h3 id="builtin-python">Python interoperability</h3>
+<ul>
+<li><code>pyobject pyimport(str module)</code></li>
+<li>Imports <code>module</code> using Python's normal import system and returns the module as a foreign object.</li>
+<li>Runic form: <code>pyobject pyimport(str module)</code>.</li>
+<li><code>import python "module" as binding;</code></li>
+<li>Imports the Python module and declares <code>binding</code> with static type <code>pyobject</code>.</li>
+<li>Equivalent to <code>pyobject binding = pyimport("module");</code>.</li>
+</ul>
+<p>Operations supported by <code>pyobject</code> values:
+- <code>object.member</code>: dynamically retrieves a Python attribute and returns it as <code>pyobject</code>.
+- <code>object(arguments...)</code>: invokes a wrapped Python callable. Futhorc named arguments become Python keyword arguments.
+- <code>object[index]</code>: performs Python indexing and returns <code>pyobject</code>.
+- <code>object[start:end]</code>: performs Python slicing and returns <code>pyobject</code>.
+- <code>foreach (item in object)</code>: iterates a Python iterable; each item has static type <code>pyobject</code>.</p>
+<p>Python return values remain <code>pyobject</code> even when their runtime value is a Python primitive. Explicit Futhorc conversion establishes a statically known Futhorc type.</p>
+</main>
+</section>
+
+  <footer>
+    Futhorc — made with questionable quantities of runes.
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const button = document.querySelector("#theme-toggle");
+
+    const savedTheme = localStorage.getItem("futhorc-theme");
+    if (savedTheme) {
+      root.dataset.theme = savedTheme;
+    } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+      root.dataset.theme = "light";
+    }
+
+    function updateButton() {
+      button.textContent =
+        root.dataset.theme === "dark" ? "Light mode" : "Dark mode";
+    }
+
+    updateButton();
+
+    button.addEventListener("click", () => {
+      root.dataset.theme =
+        root.dataset.theme === "dark" ? "light" : "dark";
+
+      localStorage.setItem("futhorc-theme", root.dataset.theme);
+      updateButton();
+    });
+  </script>
+</body>
+</html>
